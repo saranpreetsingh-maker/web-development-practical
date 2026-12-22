@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Calculator - Sarann Preet</title>
+</head>
+<body>
+  <h1>Simple Calculator</h1>
+  <p>Created by Sarann Preet</p>
+  <input type="number" id="num1" placeholder="Enter first number">
+  <input type="number" id="num2" placeholder="Enter second number">
+  <br><br>
+  <button id="addBtn">Add (+)</button>
+  <button id="subBtn">Subtract (-)</button>
+  <button id="mulBtn">Multiply (*)</button>
+  <button id="divBtn">Divide (/)</button>
+  
+  <h3 id="result">Result: </h3>
+
+<script>
+  function getValues() {
+    return [parseFloat(document.getElementById('num1').value), parseFloat(document.getElementById('num2').value)];
+  }
+  function showResult(ans) {
+    document.getElementById('result').textContent = "Result: " + ans;
+  }
+  function add() { let [a,b] = getValues(); showResult(a + b); }
+  function subtract() { let [a,b] = getValues(); showResult(a - b); }
+  function multiply() { let [a,b] = getValues(); showResult(a * b); }
+  function divide() {
+    let [a,b] = getValues();
+    if (b === 0) { showResult("Cannot divide by zero"); }
+    else { showResult(a / b); }
+  }
+  document.getElementById('addBtn').addEventListener('click', add);
+  document.getElementById('subBtn').addEventListener('click', subtract);
+  document.getElementById('mulBtn').addEventListener('click', multiply);
+  document.getElementById('divBtn').addEventListener('click', divide);
+</script>
+</body>
+</html>
